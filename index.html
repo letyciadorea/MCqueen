@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estacionamento · Sistema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Estacionamento</h1>
+            <p>Sistema de gerenciamento · Back-end + Front-end + BD</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- COLUNA ESQUERDA - FORMS -->
+            <div class="forms-area">
+                <!-- Cadastro Cliente -->
+                <div class="card">
+                    <h2>👤 Cadastrar Cliente</h2>
+                    <div class="form-group">
+                        <input type="text" id="cliNome" placeholder="Nome completo" value="João Silva">
+                        <input type="text" id="cliTelefone" placeholder="Telefone" value="11999998888">
+                        <button class="btn btn-primary" id="btnAddCliente">Adicionar Cliente</button>
+                    </div>
+                </div>
+
+                <!-- Cadastro Veículo -->
+                <div class="card">
+                    <h2>🚙 Cadastrar Veículo</h2>
+                    <div class="form-group">
+                        <input type="text" id="veicPlaca" placeholder="Placa" value="XYZ-2026">
+                        <input type="text" id="veicModelo" placeholder="Modelo/Marca" value="Civic">
+                        <input type="text" id="veicCor" placeholder="Cor" value="Preto">
+                        <input type="number" id="veicAno" placeholder="Ano" value="2022">
+                        <select id="veicTipo">
+                            <option value="Carro">Carro</option>
+                            <option value="Moto">Moto</option>
+                            <option value="Caminhão">Caminhão</option>
+                        </select>
+                        <select id="veicTamanho">
+                            <option value="Pequeno">Pequeno</option>
+                            <option value="Médio" selected>Médio</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+                        <button class="btn btn-primary" id="btnAddVeiculo">Adicionar Veículo</button>
+                    </div>
+                </div>
+
+                <!-- Controle de Vagas -->
+                <div class="card">
+                    <h2>🅿️ Controle de Vagas</h2>
+                    <div class="form-group">
+                        <select id="vagaTipo">
+                            <option value="preferencial">Preferencial</option>
+                            <option value="normal" selected>Normal</option>
+                        </select>
+                        <input type="text" id="vagaPlaca" placeholder="Placa do veículo" value="XYZ-2026">
+                        <div class="btn-group">
+                            <button class="btn btn-success" id="btnOcupar">Ocupar Vaga</button>
+                            <button class="btn btn-danger" id="btnLiberar">Liberar Vaga</button>
+                        </div>
+                    </div>
+                    <div class="vagas-status">
+                        <span>🔵 Preferencial: <strong id="contPref">0</strong></span>
+                        <span>🟢 Normal: <strong id="contNorm">0</strong></span>
+                        <span>💰 Hora: R$12 | Diária: R$60 | Anual: R$1800</span>
+                    </div>
+                </div>
+
+                <!-- Relatório -->
+                <div class="card">
+                    <h2>📊 Relatório</h2>
+                    <button class="btn btn-secondary" id="btnRelatorio">Atualizar Relatório</button>
+                    <div id="relatorioContent">
+                        <p><strong>Clientes:</strong> <span id="relCli">0</span></p>
+                        <p><strong>Veículos:</strong> <span id="relVeic">0</span></p>
+                        <p><strong>Vagas ocupadas:</strong> <span id="relVagas">0</span></p>
+                        <p><strong>Preferencial:</strong> <span id="relPref">0</span> | <strong>Normal:</strong> <span id="relNorm">0</span></p>
+                        <p><strong>Últimas placas:</strong> <span id="relPlacas">—</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA - TABELAS -->
+            <div class="tables-area">
+                <!-- Tabela Clientes -->
+                <div class="card">
+                    <h2>📋 Clientes</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaClientes"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela Veículos -->
+                <div class="card">
+                    <h2>📋 Veículos</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Placa</th>
+                                    <th>Modelo</th>
+                                    <th>Cor</th>
+                                    <th>Ano</th>
+                                    <th>Tipo</th>
+                                    <th>Tamanho</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaVeiculos"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabela Vagas -->
+                <div class="card">
+                    <h2>📋 Vagas Ocupadas</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Placa</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaVagas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>📦 Back-end + Front-end + BD (JavaScript puro · dados em memória)</p>
+        </footer>
+    </div>
+
+    <!-- ========== BANCO DE DADOS ========== -->
+    <script src="database.js"></script>
+    <!-- ========== BACK-END ========== -->
+    <script src="backend.js"></script>
+    <!-- ========== FRONT-END ========== -->
+    <script src="frontend.js"></script>
+</body>
+</html>
